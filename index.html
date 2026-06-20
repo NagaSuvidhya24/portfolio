@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Naga Suvidhya — Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-base:#0A0E12;
+    --bg-surface:#121922;
+    --bg-surface-2:#1A2330;
+    --bronze:#C17A4D;
+    --bronze-dim:#7A5236;
+    --silver:#B8C4CE;
+    --silver-dim:#5C6A78;
+    --gold:#E8B73F;
+    --gold-dim:#8C6E27;
+    --ink:#EDF1F5;
+    --ink-muted:#8593A1;
+    --line:#23303F;
+    --display:'Space Grotesk', sans-serif;
+    --body:'IBM Plex Sans', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    background:var(--bg-base);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:980px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ===== NAV ===== */
+  .nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(10,14,18,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:980px;
+    margin:0 auto;
+    padding:16px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .nav-mark{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.06em;
+    color:var(--ink-muted);
+    white-space:nowrap;
+  }
+  .nav-mark strong{color:var(--ink); font-weight:500;}
+  .stages{
+    display:flex;
+    gap:6px;
+    font-family:var(--mono);
+    font-size:11px;
+  }
+  .stage-pill{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:6px 10px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    color:var(--ink-muted);
+    text-decoration:none;
+    transition:border-color .25s ease, color .25s ease, background .25s ease;
+  }
+  .stage-pill .dot{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--ink-muted);
+    transition:background .25s ease, box-shadow .25s ease;
+  }
+  .stage-pill.bronze.active{ color:var(--bronze); border-color:var(--bronze-dim); background:rgba(193,122,77,0.08);}
+  .stage-pill.bronze.active .dot{ background:var(--bronze); box-shadow:0 0 8px var(--bronze);}
+  .stage-pill.silver.active{ color:var(--silver); border-color:var(--silver-dim); background:rgba(184,196,206,0.08);}
+  .stage-pill.silver.active .dot{ background:var(--silver); box-shadow:0 0 8px var(--silver);}
+  .stage-pill.gold.active{ color:var(--gold); border-color:var(--gold-dim); background:rgba(232,183,63,0.08);}
+  .stage-pill.gold.active .dot{ background:var(--gold); box-shadow:0 0 8px var(--gold);}
+  .stages a span.label{ display:none; }
+  @media (min-width:640px){ .stages a span.label{ display:inline; } }
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:96px 0 64px;
+    position:relative;
+  }
+  .hero-eyebrow{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ink-muted);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(2.4rem, 6vw, 4rem);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    margin-bottom:18px;
+  }
+  .hero h1 .grad{
+    background:linear-gradient(90deg, var(--bronze), var(--silver) 50%, var(--gold));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p.tagline{
+    font-size:1.1rem;
+    color:var(--ink-muted);
+    max-width:560px;
+    margin-bottom:32px;
+  }
+  .hero-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .hero-links a{
+    font-family:var(--mono);
+    font-size:13px;
+    text-decoration:none;
+    padding:10px 16px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    color:var(--ink);
+    transition:border-color .2s ease, transform .2s ease, background .2s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .hero-links a:hover{
+    border-color:var(--gold-dim);
+    background:var(--bg-surface);
+    transform:translateY(-1px);
+  }
+  .hero-links a.primary{
+    background:var(--gold);
+    color:#1A1303;
+    border-color:var(--gold);
+    font-weight:500;
+  }
+  .hero-links a.primary:hover{ background:#f0c358; }
+
+  /* ===== PIPELINE / STAGE SECTIONS ===== */
+  .pipeline{ position:relative; }
+  .stage{
+    display:grid;
+    grid-template-columns:64px 1fr;
+    gap:0 28px;
+    position:relative;
+  }
+  .stage-gutter{
+    position:relative;
+    display:flex;
+    justify-content:center;
+  }
+  .stage-gutter::before{
+    content:'';
+    position:absolute;
+    top:0; bottom:0;
+    width:2px;
+    background:var(--line);
+  }
+  .stage:first-child .stage-gutter::before{ top:36px; }
+  .stage:last-child .stage-gutter::before{ bottom:calc(100% - 36px); }
+  .stage-badge{
+    position:relative;
+    z-index:2;
+    width:40px; height:40px;
+    border-radius:50%;
+    background:var(--bg-surface);
+    border:2px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono);
+    font-size:13px;
+    font-weight:500;
+    color:var(--ink-muted);
+    margin-top:4px;
+  }
+  .stage.bronze .stage-badge{ border-color:var(--bronze); color:var(--bronze); }
+  .stage.silver .stage-badge{ border-color:var(--silver); color:var(--silver); }
+  .stage.gold .stage-badge{ border-color:var(--gold); color:var(--gold); }
+
+  .stage-content{ padding:0 0 88px; }
+  .stage-kicker{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .stage.bronze .stage-kicker{ color:var(--bronze); }
+  .stage.silver .stage-kicker{ color:var(--silver); }
+  .stage.gold .stage-kicker{ color:var(--gold); }
+
+  .stage-content h2{
+    font-family:var(--display);
+    font-size:clamp(1.5rem, 3.4vw, 2.1rem);
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  .stage-sub{
+    color:var(--ink-muted);
+    margin-bottom:32px;
+    max-width:560px;
+    font-size:0.97rem;
+  }
+
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---- Bronze: about + education ---- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:28px;
+  }
+  .about-text p{ color:var(--ink-muted); margin-bottom:14px; }
+  .edu-card{
+    background:var(--bg-surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:22px;
+  }
+  .edu-card .cgpa{
+    font-family:var(--mono);
+    font-size:2.1rem;
+    color:var(--bronze);
+    font-weight:500;
+    line-height:1;
+    margin-bottom:6px;
+  }
+  .edu-card .cgpa span{ font-size:1rem; color:var(--ink-muted); }
+  .edu-card h3{ font-family:var(--display); font-size:1.05rem; margin-bottom:4px; }
+  .edu-card p{ color:var(--ink-muted); font-size:0.9rem; margin-bottom:3px; }
+
+  /* ---- Silver: skills + experience ---- */
+  .skill-clusters{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:14px;
+    margin-bottom:48px;
+  }
+  .cluster{
+    background:var(--bg-surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 18px;
+  }
+  .cluster h4{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--silver);
+    margin-bottom:10px;
+  }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:6px; }
+  .tag{
+    font-family:var(--mono);
+    font-size:11.5px;
+    padding:4px 9px;
+    border-radius:6px;
+    background:var(--bg-surface-2);
+    color:var(--ink-muted);
+    border:1px solid var(--line);
+  }
+
+  .timeline-item{
+    border-left:2px solid var(--line);
+    padding:0 0 28px 22px;
+    position:relative;
+  }
+  .timeline-item:last-child{ padding-bottom:0; }
+  .timeline-item::before{
+    content:'';
+    position:absolute;
+    left:-7px; top:4px;
+    width:12px; height:12px;
+    border-radius:50%;
+    background:var(--bg-base);
+    border:2px solid var(--silver);
+  }
+  .timeline-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:6px 14px;
+    margin-bottom:8px;
+  }
+  .timeline-head h3{ font-family:var(--display); font-size:1.1rem; font-weight:600; }
+  .timeline-head .org{ color:var(--silver); font-size:0.95rem; }
+  .timeline-head .when{ font-family:var(--mono); font-size:12px; color:var(--ink-muted); }
+  .timeline-item ul{ list-style:none; }
+  .timeline-item li{
+    color:var(--ink-muted);
+    font-size:0.93rem;
+    margin-bottom:6px;
+    padding-left:16px;
+    position:relative;
+  }
+  .timeline-item li::before{
+    content:'→';
+    position:absolute; left:0; color:var(--silver-dim);
+  }
+
+  /* ---- Gold: projects ---- */
+  .project-card{
+    background:var(--bg-surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:24px;
+    margin-bottom:18px;
+    transition:border-color .25s ease, transform .25s ease;
+  }
+  .project-card:hover{ border-color:var(--gold-dim); transform:translateY(-2px); }
+  .project-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:6px 14px;
+    margin-bottom:6px;
+  }
+  .project-head h3{ font-family:var(--display); font-size:1.15rem; font-weight:600; }
+  .project-head .when{ font-family:var(--mono); font-size:12px; color:var(--ink-muted); }
+  .project-stack{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--gold);
+    margin-bottom:14px;
+  }
+  .project-card ul{ list-style:none; }
+  .project-card li{
+    color:var(--ink-muted);
+    font-size:0.93rem;
+    margin-bottom:7px;
+    padding-left:16px;
+    position:relative;
+  }
+  .project-card li::before{
+    content:'◆';
+    font-size:8px;
+    position:absolute; left:0; top:6px; color:var(--gold-dim);
+  }
+
+  /* ---- Certifications strip ---- */
+  .cert-strip{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:36px 0;
+    margin:0 0 0;
+  }
+  .cert-strip h4{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-muted);
+    margin-bottom:18px;
+  }
+  .cert-list{ display:grid; gap:12px; }
+  .cert-list li{
+    list-style:none;
+    display:flex;
+    gap:14px;
+    align-items:baseline;
+    color:var(--ink-muted);
+    font-size:0.93rem;
+  }
+  .cert-list li strong{ color:var(--ink); font-weight:500; }
+  .cert-list .id{ font-family:var(--mono); font-size:11px; color:var(--ink-muted); }
+
+  /* ---- Footer / sink ---- */
+  footer{
+    padding:64px 0 56px;
+    text-align:center;
+  }
+  footer .sink-kicker{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-muted);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:10px;
+  }
+  footer h2{
+    font-family:var(--display);
+    font-size:clamp(1.6rem,4vw,2.3rem);
+    font-weight:600;
+    margin-bottom:24px;
+  }
+  footer .foot-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:40px;
+  }
+  footer .copyright{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink-muted);
+  }
+
+  @media (max-width:680px){
+    .about-grid{ grid-template-columns:1fr; }
+    .stage{ grid-template-columns:40px 1fr; }
+    .stage-badge{ width:32px; height:32px; font-size:11px; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-mark"><strong>Naga Suvidhya</strong> · Data Engineer</div>
+      <div class="stages">
+        <a href="#bronze" class="stage-pill bronze" data-stage="bronze"><span class="dot"></span><span class="label">Bronze</span></a>
+        <a href="#silver" class="stage-pill silver" data-stage="silver"><span class="dot"></span><span class="label">Silver</span></a>
+        <a href="#gold" class="stage-pill gold" data-stage="gold"><span class="dot"></span><span class="label">Gold</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <section class="hero" id="top">
+      <div class="hero-eyebrow">// data engineer · fresher · bangalore</div>
+      <h1>Raw data in.<br><span class="grad">Reliable systems out.</span></h1>
+      <p class="tagline">I'm Bangalore Naga Suvidhya — a Computer Science (Data Science) graduate who builds ETL pipelines, optimizes Spark jobs, and ships data that other people can actually trust. This page is structured the way I structure data: bronze, silver, gold.</p>
+      <div class="hero-links">
+        <a class="primary" href="mailto:nagasuvidhyabangalore@gmail.com">Email me</a>
+        <a href="https://linkedin.com/in/B.NagaSuvidhya" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/NagaSuvidhya" target="_blank" rel="noopener">GitHub</a>
+        <a href="tel:+919618706540">+91 96187 06540</a>
+      </div>
+    </section>
+
+    <div class="pipeline">
+
+      <!-- BRONZE: raw / foundation -->
+      <section class="stage bronze" id="bronze">
+        <div class="stage-gutter"><div class="stage-badge">01</div></div>
+        <div class="stage-content">
+          <div class="stage-kicker">Bronze layer</div>
+          <h2 class="reveal">Foundation</h2>
+          <p class="stage-sub reveal">Raw ingest — the base everything else is built on: education and where the data-engineering instinct started.</p>
+
+          <div class="about-grid reveal">
+            <div class="about-text">
+              <p>I graduated with a strong analytical foundation and a habit of turning messy, real-world data into something structured and dependable. My focus areas are Python, SQL, AWS, PySpark, and Databricks — built through professional training, internships, and projects rather than just coursework.</p>
+              <p>I care about data quality at every stage of a pipeline, not just at the end, and I'm a proactive collaborator who communicates clearly with both technical and non-technical teammates.</p>
+            </div>
+            <div class="edu-card">
+              <div class="cgpa">9.19 <span>/ 10 CGPA</span></div>
+              <h3>B.E. Computer Science &amp; Engineering</h3>
+              <p>Data Science Specialization</p>
+              <p>Sai Vidya Institute of Technology, VTU</p>
+              <p>Bangalore · 2025</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SILVER: transform / refine -->
+      <section class="stage silver" id="silver">
+        <div class="stage-gutter"><div class="stage-badge">02</div></div>
+        <div class="stage-content">
+          <div class="stage-kicker">Silver layer</div>
+          <h2 class="reveal">Refine</h2>
+          <p class="stage-sub reveal">Cleaned and transformed — the skills and hands-on roles that turned raw foundation into working capability.</p>
+
+          <div class="skill-clusters reveal">
+            <div class="cluster">
+              <h4>Languages</h4>
+              <div class="tag-row">
+                <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Java</span>
+              </div>
+            </div>
+            <div class="cluster">
+              <h4>Big Data &amp; Analytics</h4>
+              <div class="tag-row">
+                <span class="tag">PySpark</span><span class="tag">Apache Spark</span><span class="tag">ETL Pipelines</span><span class="tag">Delta Lake</span><span class="tag">Dimensional Modeling</span>
+              </div>
+            </div>
+            <div class="cluster">
+              <h4>Cloud — AWS</h4>
+              <div class="tag-row">
+                <span class="tag">S3</span><span class="tag">Glue</span><span class="tag">Glue Crawlers</span><span class="tag">SageMaker</span><span class="tag">Secrets Manager</span><span class="tag">KMS</span>
+              </div>
+            </div>
+            <div class="cluster">
+              <h4>Cloud — Azure (Basics)</h4>
+              <div class="tag-row">
+                <span class="tag">Data Factory</span><span class="tag">Databricks</span>
+              </div>
+            </div>
+            <div class="cluster">
+              <h4>Databases</h4>
+              <div class="tag-row">
+                <span class="tag">MySQL</span><span class="tag">SQL Server</span><span class="tag">BigQuery</span>
+              </div>
+            </div>
+            <div class="cluster">
+              <h4>Orchestration &amp; Tools</h4>
+              <div class="tag-row">
+                <span class="tag">Airflow</span><span class="tag">Amazon MWAA</span><span class="tag">Power BI</span><span class="tag">Git</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <h3>Data Engineering Trainee</h3>
+                <span class="org">Revature, Chennai</span>
+                <span class="when">2025</span>
+              </div>
+              <ul>
+                <li>Built end-to-end ETL pipelines using Python, SQL, and PySpark to process and transform large datasets.</li>
+                <li>Implemented Delta Lake architecture (Bronze, Silver, Gold) using Databricks for scalable data processing.</li>
+                <li>Performed data cleaning, transformation, and validation to ensure data quality across pipelines.</li>
+                <li>Optimized Spark jobs and SQL queries to improve performance and scalability.</li>
+                <li>Worked hands-on with AWS S3, Glue, SageMaker, Secrets Manager, Parameter Store, Glue Crawlers, and KMS.</li>
+              </ul>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <h3>Software Development Intern</h3>
+                <span class="org">TapAcademy, Bangalore</span>
+                <span class="when">2025</span>
+              </div>
+              <ul>
+                <li>Developed and tested backend application modules using Java and SQL to support core business functionality.</li>
+                <li>Integrated enterprise databases with application code, using query optimization and debugging to improve performance.</li>
+                <li>Collaborated on version-control workflows using Git for clean code deployment.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GOLD: curated / business-ready -->
+      <section class="stage gold" id="gold">
+        <div class="stage-gutter"><div class="stage-badge">03</div></div>
+        <div class="stage-content">
+          <div class="stage-kicker">Gold layer</div>
+          <h2 class="reveal">Curated output</h2>
+          <p class="stage-sub reveal">Business-ready results — projects taken from raw data to something usable.</p>
+
+          <div class="reveal">
+            <div class="project-card">
+              <div class="project-head">
+                <h3>Healthcare Patient Analytics Pipeline</h3>
+                <span class="when">Dec 2025</span>
+              </div>
+              <div class="project-stack">Databricks · PySpark · Delta Lake · AWS S3 · Python · SQL</div>
+              <ul>
+                <li>Architected a data pipeline following the Medallion Architecture framework to ingest raw healthcare data into AWS S3 storage.</li>
+                <li>Integrated AWS S3 with PySpark-based ETL workflows for scalable healthcare data processing.</li>
+                <li>Automated ingestion and multi-stage transformations using PySpark, reducing manual validation friction.</li>
+                <li>Established data quality frameworks using schema validation checks to process sensitive patient records securely.</li>
+              </ul>
+            </div>
+
+            <div class="project-card">
+              <div class="project-head">
+                <h3>Media Content Analytics Platform</h3>
+                <span class="when">Nov 2025</span>
+              </div>
+              <div class="project-stack">Python · PySpark · SQL · Power BI</div>
+              <ul>
+                <li>Designed Fact and Dimension tables for a scalable data model tracking content streaming metrics.</li>
+                <li>Cleaned, transformed, and normalized raw media datasets using PySpark DataFrames for efficient processing.</li>
+                <li>Developed Power BI dashboards to visualize content performance and support business analytics.</li>
+              </ul>
+            </div>
+
+            <div class="project-card">
+              <div class="project-head">
+                <h3>Eye Blink Password Authentication</h3>
+                <span class="when">Nov 2024</span>
+              </div>
+              <div class="project-stack">Python · OpenCV</div>
+              <ul>
+                <li>Built a computer-vision-based authentication mechanism using facial landmark tracking and eye-blink frequency detection.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="cert-strip reveal">
+      <h4>Certifications &amp; Achievements</h4>
+      <ul class="cert-list">
+        <li><strong>Power BI for Beginners</strong> — Simplilearn <span class="id">· Cert ID 8635030 · Jul 2025</span></li>
+        <li><strong>NSS Volunteer</strong> — Community awareness initiatives</li>
+        <li><strong>Rotaract Club Program Coordinator</strong> — Managed "BELAKU" School Adoption Initiative</li>
+      </ul>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="sink-kicker">// load destination</div>
+    <h2>Let's build something reliable.</h2>
+    <div class="foot-links">
+      <a href="mailto:nagasuvidhyabangalore@gmail.com" style="font-family:var(--mono);font-size:13px;padding:10px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;">nagasuvidhyabangalore@gmail.com</a>
+      <a href="https://linkedin.com/in/B.NagaSuvidhya" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:13px;padding:10px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;">LinkedIn</a>
+      <a href="https://github.com/NagaSuvidhya" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:13px;padding:10px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;">GitHub</a>
+    </div>
+    <div class="copyright">Built by Naga Suvidhya · Bangalore, India</div>
+  </footer>
+
+<script>
+  // Scroll-reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // Active nav stage pill
+  const stageSections = document.querySelectorAll('.stage[id]');
+  const pills = document.querySelectorAll('.stage-pill');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const id = entry.target.getAttribute('id');
+      const pill = document.querySelector('.stage-pill[data-stage="' + id + '"]');
+      if (!pill) return;
+      if (entry.isIntersecting) {
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3, rootMargin: '-80px 0px -40% 0px' });
+  stageSections.forEach(s => navObserver.observe(s));
+</script>
+
+</body>
+</html>
